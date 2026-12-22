@@ -34,10 +34,8 @@ function initAboutReadMore() {
     toggle.addEventListener('click', () => {
         const expanded = intro.classList.toggle('expanded');
         toggle.setAttribute('aria-expanded', String(expanded));
-        const isArabic = AppState.currentLang === 'ar';
-        toggle.textContent = expanded
-            ? (isArabic ? 'عرض أقل ↑' : 'Show Less ↑')
-            : (isArabic ? 'اقرأ قصتي كاملة ←' : 'Read My Full Story →');
+        const labels = { en: ['Show Less ↑', 'Read My Full Story →'], ar: ['عرض أقل ↑', 'اقرأ قصتي كاملة ←'], fr: ['Voir moins ↑', 'Lire toute mon histoire →'] };
+        toggle.textContent = labels[AppState.currentLang][expanded ? 0 : 1];
     });
 }
 
@@ -57,60 +55,55 @@ function initLanguage() {
 }
 
 function toggleLanguage() {
-    const newLang = AppState.currentLang === 'en' ? 'ar' : 'en';
+    const order = ['en', 'ar', 'fr'];
+    const newLang = order[(order.indexOf(AppState.currentLang) + 1) % order.length];
     setLanguage(newLang);
     localStorage.setItem('portfolio-lang', newLang);
 }
 
 function setLanguage(lang) {
-    AppState.currentLang = lang;
+    AppState.currentLang = ['en', 'ar', 'fr'].includes(lang) ? lang : 'en';
     const html = document.documentElement;
     const body = document.body;
-    
-    if (lang === 'ar') {
-        html.setAttribute('lang', 'ar');
-        html.setAttribute('dir', 'rtl');
-        body.setAttribute('data-lang', 'ar');
-        body.setAttribute('data-dir', 'rtl');
-    } else {
-        html.setAttribute('lang', 'en');
-        html.setAttribute('dir', 'ltr');
-        body.setAttribute('data-lang', 'en');
-        body.setAttribute('data-dir', 'ltr');
-    }
+    const isArabic = AppState.currentLang === 'ar';
+    html.setAttribute('lang', AppState.currentLang);
+    html.setAttribute('dir', isArabic ? 'rtl' : 'ltr');
+    body.setAttribute('data-lang', AppState.currentLang);
+    body.setAttribute('data-dir', isArabic ? 'rtl' : 'ltr');
     updateLanguageUI();
 }
-
 function updateLanguageUI() {
-    const textElements = document.querySelectorAll('[data-text-en], [data-text-ar]');
-    textElements.forEach(element => {
-        const enText = element.getAttribute('data-text-en');
-        const arText = element.getAttribute('data-text-ar');
-        if (AppState.currentLang === 'ar' && arText) {
-            element.textContent = arText;
-        } else if (AppState.currentLang === 'en' && enText) {
-            element.textContent = enText;
-        }
+    document.querySelectorAll('[data-text-en], [data-text-ar], [data-text-fr]').forEach(element => {
+        const value = element.getAttribute('data-text-' + AppState.currentLang);
+        if (value !== null) element.textContent = value;
     });
-    
-    const placeholderElements = document.querySelectorAll('[data-placeholder-en], [data-placeholder-ar]');
-    placeholderElements.forEach(element => {
-        const enPlaceholder = element.getAttribute('data-placeholder-en');
-        const arPlaceholder = element.getAttribute('data-placeholder-ar');
-        if (AppState.currentLang === 'ar' && arPlaceholder) {
-            element.setAttribute('placeholder', arPlaceholder);
-        } else if (AppState.currentLang === 'en' && enPlaceholder) {
-            element.setAttribute('placeholder', enPlaceholder);
-        }
+    document.querySelectorAll('[data-placeholder-en], [data-placeholder-ar], [data-placeholder-fr]').forEach(element => {
+        const value = element.getAttribute('data-placeholder-' + AppState.currentLang);
+        if (value !== null) element.setAttribute('placeholder', value);
     });
-    
+    const labels = { en: 'AR', ar: 'FR', fr: 'EN' };
     const langToggle = document.getElementById('langToggle');
     if (langToggle) {
         const langText = langToggle.querySelector('.lang-text');
-        if (langText) {
-            langText.textContent = AppState.currentLang === 'en' ? 'AR' : 'EN';
-        }
+        if (langText) langText.textContent = labels[AppState.currentLang];
+        langToggle.title = AppState.currentLang === 'en' ? 'Switch language to Arabic' : AppState.currentLang === 'ar' ? 'Changer la langue en français' : 'Switch language to English';
     }
+    const aboutToggle = document.getElementById('aboutReadMore');
+    const intro = document.querySelector('.about-intro');
+    if (aboutToggle && intro) {
+        const expanded = intro.classList.contains('expanded');
+        const labelsByLang = {
+            en: ['Show Less ↑', 'Read My Full Story →'],
+            ar: ['عرض أقل ↑', 'اقرأ قصتي كاملة ←'],
+            fr: ['Voir moins ↑', 'Lire toute mon histoire →']
+        };
+        aboutToggle.textContent = labelsByLang[AppState.currentLang][expanded ? 0 : 1];
+    }
+    document.querySelectorAll('.project-read-more').forEach(button => {
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        const labelsByLang = { en: ['Show less', 'Show more'], ar: ['عرض أقل', 'عرض المزيد'], fr: ['Voir moins', 'Voir plus'] };
+        button.textContent = labelsByLang[AppState.currentLang][expanded ? 0 : 1];
+    });
 }
 
 function initTheme() {
@@ -255,9 +248,8 @@ function handleFormSubmit(e) {
     ].join('\n');
     const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     
-    const message = AppState.currentLang === 'ar' 
-        ? 'سيتم فتح تطبيق البريد لإرسال رسالتك.' 
-        : 'Your email app will open to send the message.';
+    const messages = { en: 'Your email app will open to send the message.', ar: 'سيتم فتح تطبيق البريد لإرسال رسالتك.', fr: 'Votre application de messagerie va s’ouvrir pour envoyer votre message.' };
+    const message = messages[AppState.currentLang];
     
     window.location.href = mailtoUrl;
     alert(message);
