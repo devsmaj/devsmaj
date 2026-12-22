@@ -19,9 +19,26 @@ function initializeApp() {
     initFormHandlers();
     initMobileMenu();
     initProjectCarousel();
+    initAboutReadMore();
     updateLanguageUI();
     updateThemeUI();
     AppState.isLoaded = true;
+}
+
+
+function initAboutReadMore() {
+    const intro = document.querySelector('.about-intro');
+    const toggle = document.getElementById('aboutReadMore');
+    if (!intro || !toggle) return;
+
+    toggle.addEventListener('click', () => {
+        const expanded = intro.classList.toggle('expanded');
+        toggle.setAttribute('aria-expanded', String(expanded));
+        const isArabic = AppState.currentLang === 'ar';
+        toggle.textContent = expanded
+            ? (isArabic ? 'عرض أقل ↑' : 'Show Less ↑')
+            : (isArabic ? 'اقرأ قصتي كاملة ←' : 'Read My Full Story →');
+    });
 }
 
 function loadPreferences() {
