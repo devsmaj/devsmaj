@@ -245,7 +245,7 @@ function handleFormSubmit(e) {
     e.preventDefault();
     const formData = new FormData(e.target);
     const data = Object.fromEntries(formData);
-    const recipient = 'officialsmaj@gmail.com';
+    const recipient = 'ceosmaj@email.com';
     const subject = data.subject || 'Portfolio contact message';
     const body = [
         `Name: ${data.name || ''}`,
