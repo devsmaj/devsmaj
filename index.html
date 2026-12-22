@@ -1,4 +1,4 @@
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" translate="no">
 
 <head>
   <meta charset="UTF-8">
@@ -118,7 +118,7 @@
     <section id="home" class="hero-section">
       <div class="hero-background">
         <div class="code-grid-bg"></div>
-        <div class="floating-particles" id="particles"></div>
+        <div class="floating-particles" id="particles" aria-hidden="true"></div>
       </div>
 
       <div class="hero-container">
@@ -1128,7 +1128,9 @@
         const expanded = toggle.getAttribute('aria-expanded') === 'true';
         description.classList.toggle('project-description-collapsed', expanded);
         toggle.setAttribute('aria-expanded', String(!expanded));
-        toggle.textContent = expanded ? 'Show more' : 'Show less';
+        const labels = { en: ['Show more', 'Show less'], fr: ['Voir plus', 'Voir moins'], ar: ['عرض المزيد', 'عرض أقل'] };
+        const currentLang = document.body.dataset.lang || 'en';
+        toggle.textContent = labels[currentLang][expanded ? 1 : 0];
       });
     });
 
