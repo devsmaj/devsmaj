@@ -67,6 +67,9 @@ function setLanguage(lang) {
     const body = document.body;
     const isArabic = AppState.currentLang === 'ar';
     html.setAttribute('lang', AppState.currentLang);
+    // The portfolio manages its own translations; prevent browser auto-translation from duplicating text.
+    html.setAttribute('translate', 'no');
+    body.setAttribute('translate', 'no');
     html.setAttribute('dir', isArabic ? 'rtl' : 'ltr');
     body.setAttribute('data-lang', AppState.currentLang);
     body.setAttribute('data-dir', isArabic ? 'rtl' : 'ltr');
