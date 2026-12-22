@@ -81,6 +81,14 @@ function updateLanguageUI() {
         const value = element.getAttribute('data-placeholder-' + AppState.currentLang);
         if (value !== null) element.setAttribute('placeholder', value);
     });
+    document.querySelectorAll('[data-title-en], [data-title-ar], [data-title-fr]').forEach(element => {
+        const value = element.getAttribute('data-title-' + AppState.currentLang);
+        if (value !== null) element.setAttribute('title', value);
+    });
+    document.querySelectorAll('[data-aria-label-en], [data-aria-label-ar], [data-aria-label-fr]').forEach(element => {
+        const value = element.getAttribute('data-aria-label-' + AppState.currentLang);
+        if (value !== null) element.setAttribute('aria-label', value);
+    });
     const labels = { en: 'AR', ar: 'FR', fr: 'EN' };
     const langToggle = document.getElementById('langToggle');
     if (langToggle) {
