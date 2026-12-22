@@ -35,7 +35,7 @@ function initAboutReadMore() {
         const expanded = intro.classList.toggle('expanded');
         toggle.setAttribute('aria-expanded', String(expanded));
         const labels = { en: ['Show Less ↑', 'Read My Full Story →'], ar: ['عرض أقل ↑', 'اقرأ قصتي كاملة ←'], fr: ['Voir moins ↑', 'Lire toute mon histoire →'] };
-        setLocalizedText(toggle, labels[AppState.currentLang][expanded ? 0 : 1]);
+        toggle.textContent = labels[AppState.currentLang][expanded ? 0 : 1];
     });
 }
 
@@ -72,25 +72,10 @@ function setLanguage(lang) {
     body.setAttribute('data-dir', isArabic ? 'rtl' : 'ltr');
     updateLanguageUI();
 }
-function setLocalizedText(element, value) {
-    // Replace only direct text nodes so nested icons and markup remain intact.
-    const textNodes = Array.from(element.childNodes).filter(node => node.nodeType === Node.TEXT_NODE);
-    if (textNodes.length) {
-        textNodes[0].nodeValue = value;
-        textNodes.slice(1).forEach(node => { node.nodeValue = ''; });
-    } else {
-        element.insertBefore(document.createTextNode(value), element.firstChild);
-    }
-}
-
 function updateLanguageUI() {
     document.querySelectorAll('[data-text-en], [data-text-ar], [data-text-fr]').forEach(element => {
         const value = element.getAttribute('data-text-' + AppState.currentLang);
-        if (value !== null) setLocalizedText(element, value);
-    });
-    document.querySelectorAll('[data-alt-en], [data-alt-ar], [data-alt-fr]').forEach(element => {
-        const value = element.getAttribute('data-alt-' + AppState.currentLang);
-        if (value !== null) element.setAttribute('alt', value);
+        if (value !== null) element.textContent = value;
     });
     document.querySelectorAll('[data-placeholder-en], [data-placeholder-ar], [data-placeholder-fr]').forEach(element => {
         const value = element.getAttribute('data-placeholder-' + AppState.currentLang);
@@ -109,12 +94,8 @@ function updateLanguageUI() {
     if (langToggle) {
         const langText = langToggle.querySelector('.lang-text');
         if (langText) langText.textContent = labels[AppState.currentLang];
-        langToggle.title = ({ en: 'Switch language to Arabic', ar: 'تغيير اللغة إلى الفرنسية', fr: 'Passer la langue en anglais' })[AppState.currentLang];
+        langToggle.title = AppState.currentLang === 'en' ? 'Switch language to Arabic' : AppState.currentLang === 'ar' ? 'Changer la langue en français' : 'Switch language to English';
     }
-    const themeToggle = document.getElementById('themeToggle');
-    if (themeToggle) themeToggle.title = ({ en: 'Toggle Theme', ar: 'تغيير المظهر', fr: 'Changer le thème' })[AppState.currentLang];
-    const menuToggle = document.getElementById('menuToggle');
-    if (menuToggle) menuToggle.title = ({ en: 'Toggle Menu', ar: 'فتح أو إغلاق القائمة', fr: 'Ouvrir ou fermer le menu' })[AppState.currentLang];
     const aboutToggle = document.getElementById('aboutReadMore');
     const intro = document.querySelector('.about-intro');
     if (aboutToggle && intro) {
@@ -124,12 +105,12 @@ function updateLanguageUI() {
             ar: ['عرض أقل ↑', 'اقرأ قصتي كاملة ←'],
             fr: ['Voir moins ↑', 'Lire toute mon histoire →']
         };
-        setLocalizedText(aboutToggle, labelsByLang[AppState.currentLang][expanded ? 0 : 1]);
+        aboutToggle.textContent = labelsByLang[AppState.currentLang][expanded ? 0 : 1];
     }
     document.querySelectorAll('.project-read-more').forEach(button => {
         const expanded = button.getAttribute('aria-expanded') === 'true';
         const labelsByLang = { en: ['Show less', 'Show more'], ar: ['عرض أقل', 'عرض المزيد'], fr: ['Voir moins', 'Voir plus'] };
-        setLocalizedText(button, labelsByLang[AppState.currentLang][expanded ? 0 : 1]);
+        button.textContent = labelsByLang[AppState.currentLang][expanded ? 0 : 1];
     });
 }
 
