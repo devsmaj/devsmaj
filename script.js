@@ -361,45 +361,78 @@ function animateElement(element, props, options = {}) {
     });
 }
 
-window.addEventListener('load', () => {
-    setTimeout(() => {
-        initLoaderAnimation();
-    }, 100);
+let loaderProgress = 0;
+let loaderProgressInterval = null;
+let pageLoadComplete = false;
+
+document.addEventListener('DOMContentLoaded', () => {
+    startLoaderAnimation();
 });
 
-function initLoaderAnimation() {
+window.addEventListener('load', () => {
+    pageLoadComplete = true;
+    finishLoaderAnimation();
+});
+
+function startLoaderAnimation() {
     const loader = document.getElementById('loader');
     const loaderPercent = document.getElementById('loaderPercent');
-    if (!loader || !loaderPercent) return;
-    
-    let progress = 0;
-    const progressInterval = setInterval(() => {
-        progress += Math.random() * 15;
-        if (progress >= 100) {
-            progress = 100;
-            clearInterval(progressInterval);
-            setTimeout(() => {
-                if (typeof anime !== 'undefined') {
-                    anime({
-                        targets: loader,
-                        opacity: [1, 0],
-                        duration: 500,
-                        easing: 'easeInOutQuad',
-                        complete: () => {
-                            loader.classList.add('hidden');
-                            initPageAnimations();
-                        }
-                    });
-                } else {
+    const progressBar = document.querySelector('.loader-progress-bar');
+    const statusLine = document.getElementById('loaderStatus');
+    if (!loader || !loaderPercent || loader.classList.contains('hidden')) return;
+
+    loaderProgress = 0;
+    updateLoaderProgress(loaderPercent, progressBar, statusLine);
+
+    loaderProgressInterval = setInterval(() => {
+        if (loaderProgress < 90) {
+            loaderProgress = Math.min(90, loaderProgress + 2 + Math.random() * 7);
+            updateLoaderProgress(loaderPercent, progressBar, statusLine);
+        }
+    }, 100);
+}
+
+function finishLoaderAnimation() {
+    const loader = document.getElementById('loader');
+    const loaderPercent = document.getElementById('loaderPercent');
+    const progressBar = document.querySelector('.loader-progress-bar');
+    const statusLine = document.getElementById('loaderStatus');
+    if (!loader || !loaderPercent || loader.classList.contains('hidden')) return;
+
+    if (loaderProgressInterval) {
+        clearInterval(loaderProgressInterval);
+        loaderProgressInterval = null;
+    }
+
+    loaderProgress = 100;
+    updateLoaderProgress(loaderPercent, progressBar, statusLine);
+    setTimeout(() => {
+        if (typeof anime !== 'undefined') {
+            anime({
+                targets: loader,
+                opacity: [1, 0],
+                duration: 450,
+                easing: 'easeInOutQuad',
+                complete: () => {
                     loader.classList.add('hidden');
                     initPageAnimations();
                 }
-            }, 300);
+            });
+        } else {
+            loader.classList.add('hidden');
+            initPageAnimations();
         }
-        if (loaderPercent) {
-            loaderPercent.textContent = Math.floor(progress) + '%';
-        }
-    }, 100);
+    }, 250);
+}
+
+function updateLoaderProgress(percentElement, progressBar, statusLine) {
+    percentElement.textContent = Math.floor(loaderProgress) + '%';
+    if (progressBar) progressBar.style.width = loaderProgress + '%';
+    if (statusLine) {
+        statusLine.textContent = loaderProgress >= 100
+            ? " status: 'ready'"
+            : " status: 'loading...'";
+    }
 }
 
 function initPageAnimations() {
