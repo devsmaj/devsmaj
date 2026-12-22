@@ -918,33 +918,44 @@
       </div>
     </section>
 
-    <section class="certificates" id="certificates">
-         <div class="section-header">
-          <span class="section-number">06</span>
+    <section class="certificates section" id="certificates">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-number">05</span>
           <h2 class="section-title">
             <span class="title-bracket">&lt;</span>
-            <span class="title-text" data-text-en="Certificates" data-text-ar="الشهادات والجوائز">Certificates</span>
+            <span class="title-text" data-text-en="Certificates" data-text-ar="الشهادات">Certificates</span>
             <span class="title-bracket">/&gt;</span>
           </h2>
           <div class="section-line"></div>
         </div>
-        
-      <div class="certificate-card">
-        <h3>CS50x Certificate</h3>
-        <p>
-          Successfully completed Harvard University's CS50x: Introduction to Computer Science.
-        </p>
-
-        <div class="certificate-tags">
-          <span>Harvard CS50x</span>
-          <span>Computer Science</span>
-          <span>2026</span>
-        </div>
-
-        <a href="https://cs50.harvard.edu/certificates/79028a0e-9abf-44ca-86ac-d804e94bae16" target="_blank" class="certificate-btn">
-          View Certificate
-        </a>
+        <article class="certificate-card">
+          <button class="certificate-preview" id="openCertificate" type="button" aria-label="Open Harvard CS50x certificate">
+            <img src="assets/introduction_to_cip.png" alt="Harvard CS50x Introduction to Computer Science certificate" loading="lazy">
+            <span class="certificate-preview-hint"><i class="fas fa-expand"></i> Click to view</span>
+          </button>
+          <div class="certificate-details">
+            <span class="certificate-eyebrow"><i class="fas fa-award"></i> Harvard University</span>
+            <h3>CS50x — Introduction to Computer Science</h3>
+            <p>Successfully completed Harvard University's CS50x course, gaining a foundation in computer science and programming.</p>
+            <div class="certificate-tags">
+              <span>Harvard CS50x</span><span>Computer Science</span><span>2026</span>
+            </div>
+            <div class="certificate-actions">
+              <button type="button" class="certificate-btn" id="viewCertificate"><i class="fas fa-eye"></i> View Certificate</button>
+              <a href="https://cs50.harvard.edu/certificates/79028a0e-9abf-44ca-86ac-d804e94bae16" target="_blank" rel="noopener noreferrer" class="certificate-verify">Verify Online <i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+        </article>
       </div>
+      <dialog class="certificate-modal" id="certificateModal" aria-label="CS50x certificate preview">
+        <div class="certificate-modal-header">
+          <span>Harvard CS50x Certificate</span>
+          <button type="button" id="closeCertificate" aria-label="Close certificate preview"><i class="fas fa-times"></i></button>
+        </div>
+        <img src="assets/introduction_to_cip.png" alt="Full Harvard CS50x certificate">
+        <a href="assets/introduction_to_cip.png" target="_blank" rel="noopener noreferrer">Open full-size image</a>
+      </dialog>
     </section>
 
     <!-- Contact Section -->
@@ -1056,6 +1067,39 @@
 
   <!-- Scripts -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+  <script>
+    // Give every project description the same collapsed height.
+    document.querySelectorAll('.project-description').forEach((description, index) => {
+      description.classList.add('project-description-collapsed');
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'project-read-more';
+      toggle.textContent = 'Show more';
+      toggle.setAttribute('aria-expanded', 'false');
+      description.id = 'project-description-' + (index + 1);
+      toggle.setAttribute('aria-controls', description.id);
+      description.after(toggle);
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        description.classList.toggle('project-description-collapsed', expanded);
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        toggle.textContent = expanded ? 'Show more' : 'Show less';
+      });
+    });
+
+    // Open the uploaded certificate in an accessible image lightbox.
+    const certificateModal = document.getElementById('certificateModal');
+    const openCertificate = () => {
+      if (certificateModal && typeof certificateModal.showModal === 'function') certificateModal.showModal();
+      else window.open('assets/introduction_to_cip.png', '_blank', 'noopener');
+    };
+    document.getElementById('openCertificate')?.addEventListener('click', openCertificate);
+    document.getElementById('viewCertificate')?.addEventListener('click', openCertificate);
+    document.getElementById('closeCertificate')?.addEventListener('click', () => certificateModal?.close());
+    certificateModal?.addEventListener('click', event => {
+      if (event.target === certificateModal) certificateModal.close();
+    });
+  </script>
   <script src="script.js"></script>
 </body>
 
