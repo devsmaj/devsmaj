@@ -929,31 +929,52 @@
           </h2>
           <div class="section-line"></div>
         </div>
-        <article class="certificate-card">
-          <button class="certificate-preview" id="openCertificate" type="button" aria-label="Open Harvard CS50x certificate">
-            <img src="assets/introduction_to_cip.png" alt="Harvard CS50x Introduction to Computer Science certificate" loading="lazy">
-            <span class="certificate-preview-hint"><i class="fas fa-expand"></i> Click to view</span>
-          </button>
-          <div class="certificate-details">
-            <span class="certificate-eyebrow"><i class="fas fa-award"></i> Harvard University</span>
-            <h3>CS50x — Introduction to Computer Science</h3>
-            <p>Successfully completed Harvard University's CS50x course, gaining a foundation in computer science and programming.</p>
-            <div class="certificate-tags">
-              <span>Harvard CS50x</span><span>Computer Science</span><span>2026</span>
+        <div class="certificates-grid">
+          <article class="certificate-card">
+            <a class="certificate-preview certificate-pdf-preview" href="assets/CS50x.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Harvard CS50x certificate PDF">
+              <iframe src="assets/CS50x.pdf#toolbar=0&navpanes=0&scrollbar=0" title="Harvard CS50x certificate preview" loading="lazy"></iframe>
+              <span class="certificate-preview-hint"><i class="fas fa-expand"></i> Open PDF</span>
+            </a>
+            <div class="certificate-details">
+              <span class="certificate-eyebrow"><i class="fas fa-award"></i> Harvard University</span>
+              <h3>CS50x — Introduction to Computer Science</h3>
+              <p>Successfully completed Harvard University's CS50x course, including ten problem sets and a final project.</p>
+              <div class="certificate-tags">
+                <span>Harvard CS50x</span><span>Computer Science</span><span>2026</span>
+              </div>
+              <div class="certificate-actions">
+                <a class="certificate-btn" href="assets/CS50x.pdf" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye"></i> View Certificate</a>
+                <a href="https://cs50.harvard.edu/certificates/79028a0e-9abf-44ca-86ac-d804e94bae16" target="_blank" rel="noopener noreferrer" class="certificate-verify">Verify Online <i class="fas fa-external-link-alt"></i></a>
+              </div>
             </div>
-            <div class="certificate-actions">
-              <button type="button" class="certificate-btn" id="viewCertificate"><i class="fas fa-eye"></i> View Certificate</button>
-              <a href="https://cs50.harvard.edu/certificates/79028a0e-9abf-44ca-86ac-d804e94bae16" target="_blank" rel="noopener noreferrer" class="certificate-verify">Verify Online <i class="fas fa-external-link-alt"></i></a>
+          </article>
+
+          <article class="certificate-card">
+            <button class="certificate-preview" id="openCipCertificate" type="button" aria-label="Open Introduction to CIP certificate">
+              <img src="assets/introduction_to_cip.png" alt="Introduction to CIP certificate" loading="lazy">
+              <span class="certificate-preview-hint"><i class="fas fa-expand"></i> Click to view</span>
+            </button>
+            <div class="certificate-details">
+              <span class="certificate-eyebrow"><i class="fas fa-award"></i> Certificate</span>
+              <h3>Introduction to CIP</h3>
+              <p>Certificate of completion for Introduction to CIP.</p>
+              <div class="certificate-tags">
+                <span>Introduction to CIP</span><span>2026</span>
+              </div>
+              <div class="certificate-actions">
+                <button type="button" class="certificate-btn" id="viewCipCertificate"><i class="fas fa-eye"></i> View Certificate</button>
+                <span class="certificate-verify certificate-verify-pending" title="Online verification link has not been provided"><i class="fas fa-link"></i> Verification link needed</span>
+              </div>
             </div>
-          </div>
-        </article>
-      </div>
-      <dialog class="certificate-modal" id="certificateModal" aria-label="CS50x certificate preview">
-        <div class="certificate-modal-header">
-          <span>Harvard CS50x Certificate</span>
-          <button type="button" id="closeCertificate" aria-label="Close certificate preview"><i class="fas fa-times"></i></button>
+          </article>
         </div>
-        <img src="assets/introduction_to_cip.png" alt="Full Harvard CS50x certificate">
+      </div>
+      <dialog class="certificate-modal" id="cipCertificateModal" aria-label="Introduction to CIP certificate preview">
+        <div class="certificate-modal-header">
+          <span>Introduction to CIP Certificate</span>
+          <button type="button" id="closeCipCertificate" aria-label="Close certificate preview"><i class="fas fa-times"></i></button>
+        </div>
+        <img src="assets/introduction_to_cip.png" alt="Full Introduction to CIP certificate">
         <a href="assets/introduction_to_cip.png" target="_blank" rel="noopener noreferrer">Open full-size image</a>
       </dialog>
     </section>
@@ -1087,17 +1108,17 @@
       });
     });
 
-    // Open the uploaded certificate in an accessible image lightbox.
-    const certificateModal = document.getElementById('certificateModal');
-    const openCertificate = () => {
-      if (certificateModal && typeof certificateModal.showModal === 'function') certificateModal.showModal();
+    // Open the Introduction to CIP certificate in an accessible image lightbox.
+    const cipCertificateModal = document.getElementById('cipCertificateModal');
+    const openCipCertificate = () => {
+      if (cipCertificateModal && typeof cipCertificateModal.showModal === 'function') cipCertificateModal.showModal();
       else window.open('assets/introduction_to_cip.png', '_blank', 'noopener');
     };
-    document.getElementById('openCertificate')?.addEventListener('click', openCertificate);
-    document.getElementById('viewCertificate')?.addEventListener('click', openCertificate);
-    document.getElementById('closeCertificate')?.addEventListener('click', () => certificateModal?.close());
-    certificateModal?.addEventListener('click', event => {
-      if (event.target === certificateModal) certificateModal.close();
+    document.getElementById('openCipCertificate')?.addEventListener('click', openCipCertificate);
+    document.getElementById('viewCipCertificate')?.addEventListener('click', openCipCertificate);
+    document.getElementById('closeCipCertificate')?.addEventListener('click', () => cipCertificateModal?.close());
+    cipCertificateModal?.addEventListener('click', event => {
+      if (event.target === cipCertificateModal) cipCertificateModal.close();
     });
   </script>
   <script src="script.js"></script>
