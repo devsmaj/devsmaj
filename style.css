@@ -2554,3 +2554,19 @@ img {
         flex-wrap: wrap;
     }
 }
+
+
+/* Reliable X brand mark: inline SVG avoids missing Font Awesome glyphs. */
+.x-brand-icon {
+    display: block;
+    width: 1.15em;
+    height: 1.15em;
+    flex: 0 0 auto;
+    fill: currentColor;
+    color: inherit;
+}
+
+.hero-social .x-brand-icon,
+.footer-social .x-brand-icon {
+    fill: currentColor;
+}
