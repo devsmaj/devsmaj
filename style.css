@@ -2245,3 +2245,35 @@ img {
         font-size: 1.5rem;
     }
 }
+
+
+/* About section: expandable biography */
+.about-intro .about-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    overflow: hidden;
+}
+
+.about-intro.expanded .about-text {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+}
+
+.about-read-more {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--primary);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color var(--transition);
+}
+
+.about-read-more:hover {
+    color: var(--cyan);
+}
